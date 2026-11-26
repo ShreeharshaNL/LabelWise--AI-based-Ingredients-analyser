@@ -6,6 +6,7 @@
     "dev": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build",
     "pages:deploy": "npx wrangler pages deploy frontend/dist --project-name=labelwise --branch=main --commit-dirty=true",
-    "deploy": "npm run build && npm run pages:deploy"
+    "gateway:deploy": "npx wrangler deploy --config gateway/wrangler.jsonc",
+    "deploy": "npm run build && npm run pages:deploy && npm run gateway:deploy"
   }
 }

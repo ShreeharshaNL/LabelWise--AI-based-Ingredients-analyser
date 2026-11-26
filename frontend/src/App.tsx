@@ -126,6 +126,16 @@ export default function App() {
     [revokePreview, changeStage]
   );
 
+  const handleManualEntry = useCallback(
+    (initialText?: string) => {
+      revokePreview();
+      setError(null);
+      setText(initialText || '');
+      changeStage('edit');
+    },
+    [revokePreview, changeStage]
+  );
+
   // ── OCR run ──
   const handleRunOcr = useCallback(
     async (file: File) => {
@@ -149,7 +159,10 @@ export default function App() {
       }, 400);
 
       try {
-        const ocr = await requestOcr(file, controller.signal);
+        const ocr = await requestOcr(file, controller.signal, (p, s) => {
+          setScanProgress(p);
+          setScanStatus(s);
+        });
         clearInterval(scanTimer);
         setScanProgress(1);
         setScanStatus(scanStatuses[4]);
@@ -261,7 +274,11 @@ export default function App() {
                 ← Back
               </motion.button>
             </div>
-            <CaptureView onSelect={handleSelect} onInvalid={setError} />
+            <CaptureView
+              onSelect={handleSelect}
+              onInvalid={setError}
+              onManualEntry={handleManualEntry}
+            />
           </motion.main>
         )}
 

@@ -1,9 +1,29 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "labelwise",
+  "main": "worker/index.ts",
   "compatibility_date": "2024-09-23",
   "compatibility_flags": [
     "nodejs_compat"
   ],
-  "pages_build_output_dir": "./frontend/dist"
+  "assets": {
+    "directory": "./frontend/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "APP_URL": "https://labelwise.shreeharsha.online",
+    "SITE_NAME": "LabelWise",
+    "PORTFOLIO_URL": "https://shreeharsha.online"
+  },
+  "routes": [
+    {
+      "pattern": "labelwise.shreeharsha.online",
+      "custom_domain": true
+    }
+  ]
 }
